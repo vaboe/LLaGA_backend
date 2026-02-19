@@ -1,0 +1,27 @@
+spring:
+  neo4j:
+    uri: bolt://localhost:7687
+    authentication:
+      username: neo4j
+      password: password
+    database: neo4j
+
+  datasource:
+    driver-class-name: org.neo4j.driver.Driver
+
+  main:
+    allow-bean-definition-overriding: true
+
+server:
+  port: 8080
+
+llm:
+  api-url: http://127.0.0.1:8000/chat   # Text Gen WebUI OpenAI-compatible endpoint
+  model: vicuna-7b-v1.5
+  temperature: 0.35
+  max-tokens: 256
+
+logging:
+  level:
+    org.springframework.data.neo4j: DEBUG
+    org.neo4j.ogm: DEBUG

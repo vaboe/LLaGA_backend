@@ -1,0 +1,28 @@
+### 添加节点
+POST http://localhost:8080/nodes/add
+Content-Type: application/json
+
+{
+  "name": "Alice",
+  "type": "Person"
+}
+
+### 根据名称查询节点
+GET http://localhost:8080/nodes/name/Alice
+
+### 查询所有名为 Alice 的节点
+GET http://localhost:8080/nodes/name/all/Alice
+
+### 查询 Alice 的所有邻居节点
+GET http://localhost:8080/nodes/connected/Alice
+
+### 创建节点之间的关系
+POST http://localhost:8080/nodes/connect?from=Alice&to=Bob&weight=0.85
+
+### 图智能问答接口测试
+POST http://localhost:8080/ask
+Content-Type: application/json
+
+{
+  "question": "Alice 和 Bob 的关系是什么？"
+}

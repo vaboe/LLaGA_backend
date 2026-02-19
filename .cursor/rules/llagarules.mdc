@@ -1,0 +1,30 @@
+---
+alwaysApply: true
+---
+# 📌 项目背景
+本项目是 Spring Boot + Neo4j 图数据库后端，目标是构建知识图谱接口，用于前端可视化和未来模型问答（LLM / LLaGA / GraphRAG）。
+
+---
+
+# 📁 项目包结构（必须严格遵守）
+com.llaga.llagabackend
+ ┣ controller      # Controller 层，只放接口
+ ┣ model           # 实体、关系类、DTO
+ ┣ repository      # Repository 接口和 Cypher 查询
+ ┗ LlagabackendApplication.java
+
+⚠ 禁止创建：dto/pojo/entity/vo/util/config/service 等新包  
+⚠ DTO 必须放在 model 包内
+
+---
+
+# 🧩 实体类要求
+
+GraphNode.java:
+```java
+@Node("GraphNode")
+Long id;
+String name;
+String type;
+@Relationship(type="CONNECTED_TO")
+List<GraphRelationship> relations;
